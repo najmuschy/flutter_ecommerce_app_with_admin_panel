@@ -1,4 +1,5 @@
 import 'package:amazon_clone/constants/global_variables.dart';
+import 'package:amazon_clone/features/account/screens/acccount_screen.dart';
 import 'package:amazon_clone/features/home/screens/home_screen.dart';
 import 'package:flutter/material.dart';
 
@@ -21,7 +22,7 @@ class _BottomNavBarState extends State<BottomNavBar> {
 
   final List<Widget> _screen = [
     const HomeScreen(),
-    const Scaffold(body: Center(child: Text('2'))),
+    const AccountScreen(),
     const Scaffold(body: Center(child: Text('3'))),
     const Scaffold(body: Center(child: Text('4'))),
   ];
@@ -57,6 +58,6 @@ class _BottomNavBarState extends State<BottomNavBar> {
         border: isSelected? Border(top: BorderSide(width: 4, color: GlobalVariables.selectedNavBarColor)):null
       ),
         child: badge ?? Icon(icon)),
-    label: 'Home',
+    label: label,
   );
 }
