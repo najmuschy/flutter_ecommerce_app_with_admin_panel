@@ -1,4 +1,4 @@
-import 'package:amazon_clone/features/admin/models/product_model.dart';
+import 'package:amazon_clone/features/product/models/product_model.dart';
 import 'package:amazon_clone/features/admin/services/admin_product_repository.dart';
 import 'package:amazon_clone/features/admin/widgets/product_card.dart';
 import 'package:flutter/material.dart';

@@ -3,7 +3,7 @@ import 'dart:io';
 
 import 'package:amazon_clone/constants/urls.dart';
 import 'package:amazon_clone/core/response_handler.dart';
-import 'package:amazon_clone/features/admin/models/product_model.dart';
+import 'package:amazon_clone/features/product/models/product_model.dart';
 import 'package:amazon_clone/providers/auth_provider.dart';
 import 'package:cloudinary_public/cloudinary_public.dart';
 import 'package:flutter/cupertino.dart';
@@ -86,8 +86,8 @@ class AdminProductRepository {
         onSuccess: () {
           final responseBody = jsonDecode(response.body);
           logger.i(responseBody);
-          for (var item in responseBody) {
-            products.add(ProductModel.fromMap(item as Map<String, dynamic>));
+          for (Map<String,dynamic> item in responseBody) {
+            products.add(ProductModel.fromMap(item));
           }
         },
         context: context,

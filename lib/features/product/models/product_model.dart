@@ -2,6 +2,8 @@ import 'dart:ffi';
 
 import 'dart:ffi';
 
+import 'package:amazon_clone/features/product/models/product_rating_model.dart';
+
 class ProductModel{
   final String name;
   final String description;
@@ -10,6 +12,7 @@ class ProductModel{
   final String category;
   final List<String> images;
   final String id ;
+  final List<ProductRatingModel> ratings;
 
   //<editor-fold desc="Data Methods">
   const ProductModel({
@@ -20,43 +23,11 @@ class ProductModel{
     required this.category,
     required this.images,
     required this.id,
+    required this.ratings
   });
 
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      (other is ProductModel &&
-          runtimeType == other.runtimeType &&
-          name == other.name &&
-          description == other.description &&
-          price == other.price &&
-          quantity == other.quantity &&
-          category == other.category &&
-          images == other.images &&
-          id == other.id);
 
-  @override
-  int get hashCode =>
-      name.hashCode ^
-      description.hashCode ^
-      price.hashCode ^
-      quantity.hashCode ^
-      category.hashCode ^
-      images.hashCode ^
-      id.hashCode;
 
-  @override
-  String toString() {
-    return 'ProductModel{' +
-        ' name: $name,' +
-        ' description: $description,' +
-        ' price: $price,' +
-        ' quantity: $quantity,' +
-        ' category: $category,' +
-        ' images: $images,' +
-        ' id: $id,' +
-        '}';
-  }
 
   ProductModel copyWith({
     String? name,
@@ -75,6 +46,7 @@ class ProductModel{
       category: category ?? this.category,
       images: images ?? this.images,
       id: id ?? this.id,
+      ratings: ratings,
     );
   }
 
@@ -87,6 +59,7 @@ class ProductModel{
       'category': this.category,
       'images': this.images,
       '_id': this.id,
+      'ratings': this.ratings.map((e) => e.toMap()).toList(),
     };
   }
 
@@ -99,6 +72,7 @@ class ProductModel{
       quantity: (map['quantity'] as num).toDouble(),
       category: map['category'] as String,
       images: List<String>.from((map['images'] as List<dynamic>)),
+      ratings: map['ratings']!=null? List<ProductRatingModel>.from((map['ratings'] as List<dynamic>).map((x)=>ProductRatingModel.fromMap(x))): [],
     );
   }
 
