@@ -64,7 +64,10 @@ class CartRepository {
             context,
             listen: false,
           ).setUser(UserModel.fromMap(responseBody));
-          showSnackbar(context: context, message: 'Product reduced / Removed from cart');
+          showSnackbar(
+            context: context,
+            message: 'Product reduced / Removed from cart',
+          );
         },
         context: context,
       );

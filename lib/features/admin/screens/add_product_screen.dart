@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:amazon_clone/features/admin/services/admin_product_repository.dart';
+import 'package:amazon_clone/features/admin/services/admin_repository.dart';
 import 'package:amazon_clone/features/common/widgets/custom_button.dart';
 import 'package:amazon_clone/features/common/widgets/custom_text_form_field.dart';
 import 'package:carousel_slider/carousel_slider.dart';
@@ -17,7 +17,7 @@ class AddProductScreen extends StatefulWidget {
 }
 
 class _AddProductScreenState extends State<AddProductScreen> {
-  AdminProductRepository adminProductRepository = AdminProductRepository();
+  AdminRepository adminProductRepository = AdminRepository();
   bool loader = false ;
   List<File> images = [];
   String _currentCategory = 'Mobile';

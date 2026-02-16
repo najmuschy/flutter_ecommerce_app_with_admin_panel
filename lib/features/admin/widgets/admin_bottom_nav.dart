@@ -1,4 +1,6 @@
 import 'package:amazon_clone/constants/global_variables.dart';
+import 'package:amazon_clone/features/admin/screens/admin_analytics_screen.dart';
+import 'package:amazon_clone/features/admin/screens/admin_order_screen.dart';
 import 'package:amazon_clone/features/admin/screens/posted_products_screen.dart';
 import 'package:flutter/material.dart';
 
@@ -14,8 +16,8 @@ class _AdminBottomNavState extends State<AdminBottomNav> {
   int _selectedIndex = 0;
   final List<Widget> _screen = [
     PostedProductsScreen(),
-    const Center(child: Text('2')),
-    const Center(child: Text('3')),
+    const AdminAnalyticsScreen(),
+    const AdminOrdersScreen(),
   ];
 
   void changeSelectedIndex(int index) {
@@ -35,7 +37,7 @@ class _AdminBottomNavState extends State<AdminBottomNav> {
         destinations: [
           buildNavigationDestination(label: 'Home', icon: Icons.home_outlined, isSelected: _selectedIndex == 0),
           buildNavigationDestination(label: 'Analytics', icon: Icons.analytics_outlined, isSelected: _selectedIndex == 1),
-          buildNavigationDestination(label: 'Messages', icon: Icons.inbox_outlined, isSelected: _selectedIndex == 2),
+          buildNavigationDestination(label: 'Orders', icon: Icons.delivery_dining_outlined, isSelected: _selectedIndex == 2),
 
         ],
       ),

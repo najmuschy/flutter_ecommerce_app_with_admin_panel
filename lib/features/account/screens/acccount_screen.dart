@@ -1,12 +1,28 @@
 import 'package:amazon_clone/constants/global_variables.dart';
+import 'package:amazon_clone/features/account/widgets/orders.dart';
+import 'package:amazon_clone/features/order/services/order_repository.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../../providers/user_provider.dart';
 import '../../auth/models/user_model.dart';
 
-class AccountScreen extends StatelessWidget {
+class AccountScreen extends StatefulWidget {
   const AccountScreen({super.key});
+
+  @override
+  State<AccountScreen> createState() => _AccountScreenState();
+}
+
+class _AccountScreenState extends State<AccountScreen> {
+  final OrderRepository orderRepository =OrderRepository();
+
+  @override
+  void initState() {
+    // TODO: implement initState
+
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -42,24 +58,7 @@ class AccountScreen extends StatelessWidget {
               ],
             ),
             SizedBox(height: 12,),
-            SizedBox(
-              height: 200,
-              width: double.infinity,
-              child: ListView.builder(
-                scrollDirection: Axis.horizontal,
-                  itemCount: 10,
-                  itemBuilder: (context, index){
-                  return Container(
-                    height: 200,
-                    width: 200,
-                    margin: EdgeInsets.symmetric(horizontal: 4),
-                    decoration: BoxDecoration(
-                      color: GlobalVariables.selectedNavBarColor,
-                    ),
-                    child: Text('item'),
-                  );
-                  }),
-            )
+            Orders(),
 
           ]
         ),

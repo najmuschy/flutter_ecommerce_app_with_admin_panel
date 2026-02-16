@@ -10,7 +10,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 class CartScreen extends StatefulWidget {
-  const CartScreen({Key? key}) : super(key: key);
+  const CartScreen({super.key});
 
   @override
   State<CartScreen> createState() => _CartScreenState();
@@ -27,7 +27,7 @@ class _CartScreenState extends State<CartScreen> {
   @override
   Widget build(BuildContext context) {
     final user = context.watch<UserProvider>().user;
-    int sum = 0;
+    double sum = 0.00;
     user.cart
         .map((cartItem) => sum += cartItem['quantity'] * cartItem['product']['price'] as int)
         .toList();
@@ -42,7 +42,9 @@ class _CartScreenState extends State<CartScreen> {
               padding: const EdgeInsets.all(8.0),
               child: CustomButton(
                 label: 'Proceed to Buy (${user.cart.length} items)',
-                onSubmit: () {},
+                onSubmit: () {
+                  Navigator.of(context).pushNamed('/address', arguments: sum.toString());
+                },
                 color: Colors.yellow[600],
               ),
             ),

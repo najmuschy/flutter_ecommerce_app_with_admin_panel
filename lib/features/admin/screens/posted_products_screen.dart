@@ -1,5 +1,5 @@
 import 'package:amazon_clone/features/product/models/product_model.dart';
-import 'package:amazon_clone/features/admin/services/admin_product_repository.dart';
+import 'package:amazon_clone/features/admin/services/admin_repository.dart';
 import 'package:amazon_clone/features/admin/widgets/product_card.dart';
 import 'package:flutter/material.dart';
 import 'package:logger/logger.dart';
@@ -13,8 +13,8 @@ class PostedProductsScreen extends StatefulWidget {
 
 class _PostedProductsScreenState extends State<PostedProductsScreen> {
   List<ProductModel>? products;
-  final AdminProductRepository _adminProductRepository =
-      AdminProductRepository();
+  final AdminRepository _adminProductRepository =
+      AdminRepository();
   @override
   void initState() {
     // TODO: implement initState
