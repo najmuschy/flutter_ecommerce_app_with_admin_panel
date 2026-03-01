@@ -2,6 +2,8 @@ import 'package:amazon_clone/constants/global_variables.dart';
 import 'package:amazon_clone/features/admin/screens/admin_analytics_screen.dart';
 import 'package:amazon_clone/features/admin/screens/admin_order_screen.dart';
 import 'package:amazon_clone/features/admin/screens/posted_products_screen.dart';
+import 'package:amazon_clone/features/auth/services/auth_service.dart';
+import 'package:amazon_clone/features/auth/widgets/app_logo.dart';
 import 'package:flutter/material.dart';
 
 class AdminBottomNav extends StatefulWidget {
@@ -29,7 +31,7 @@ class _AdminBottomNavState extends State<AdminBottomNav> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: buildAppBar(),
+      appBar: buildAppBar(context),
       body: _screen[_selectedIndex],
       bottomNavigationBar: NavigationBar(
         selectedIndex: _selectedIndex,
@@ -68,7 +70,7 @@ class _AdminBottomNavState extends State<AdminBottomNav> {
   );
 }
 
-AppBar buildAppBar() {
+AppBar buildAppBar(BuildContext context) {
   return AppBar(
     elevation: 1,
     flexibleSpace: Container(
@@ -80,13 +82,21 @@ AppBar buildAppBar() {
 
     title: Container(
       padding: EdgeInsets.all(16),
-      child: Image.asset('assets/images/amazon_in.png', height: 80, width: 100, color: Colors.black,),
+      child: AppLogo(),
     ),
     actions: [
       Padding(
         padding: const EdgeInsets.only(right: 8.0),
         child: Text('Admin Panel', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 24),),
-      )
+      ),
+      Padding(
+        padding: const EdgeInsets.only(right: 8.0),
+        child: IconButton(onPressed: (){
+          AuthService authService = AuthService();
+          authService.signOutUser(context);
+        }, icon: Icon(Icons.login_outlined), color: Colors.black,)
+      ),
+
     ],
   );
 }

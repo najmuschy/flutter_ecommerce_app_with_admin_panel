@@ -12,6 +12,16 @@ class SearchedProduct extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    double avgRating = 0;
+    double totalRating = 0;
+    double count = 0;
+    for(var item in product.ratings){
+      count++ ;
+      totalRating = totalRating+ item.rating ;
+    }
+    if(count>0){
+      avgRating = totalRating/count;
+    }
 
     return Column(
       children: [
@@ -46,7 +56,7 @@ class SearchedProduct extends StatelessWidget {
                     Container(
                       width: 235,
                       padding: const EdgeInsets.only(left: 10, top: 5),
-                      child: Stars(),
+                      child: Stars(rating: avgRating,),
                     ),
                     Container(
                       width: 235,

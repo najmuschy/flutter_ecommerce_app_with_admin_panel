@@ -1,5 +1,7 @@
 import 'package:amazon_clone/constants/global_variables.dart';
 import 'package:amazon_clone/features/account/widgets/orders.dart';
+import 'package:amazon_clone/features/auth/services/auth_service.dart';
+import 'package:amazon_clone/features/auth/widgets/app_logo.dart';
 import 'package:amazon_clone/features/order/services/order_repository.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -44,7 +46,10 @@ class _AccountScreenState extends State<AccountScreen> {
             SizedBox(height: 8,),
             Row(
               children: [
-                buildProfileActionButton(label: 'Log Out', onPressed: (){}),
+                buildProfileActionButton(label: 'Log Out', onPressed: (){
+                  final AuthService authService = AuthService();
+                  authService.signOutUser(context);
+                }),
                 SizedBox(width: 8,),
                 buildProfileActionButton(label: 'Your Wish List', onPressed: (){}),
                 ]
@@ -91,7 +96,7 @@ class _AccountScreenState extends State<AccountScreen> {
 
       title: Container(
         padding: EdgeInsets.all(16),
-        child: Image.asset('assets/images/amazon_in.png', height: 80, width: 100, color: Colors.black,),
+        child: AppLogo(),
       ),
       actions: [
         IconButton(onPressed: (){}, icon: const Icon(Icons.notifications_outlined, color: Colors.black,)),

@@ -45,7 +45,18 @@ class _ProductsByCategoryState extends State<ProductsByCategory> {
           itemCount: _products.length,
           itemBuilder: (context, index) {
             final ProductModel product = _products[index];
+            double avgRating = 0;
+            double totalRating = 0;
+            double count = 0;
+            for(var item in product.ratings){
+              count++ ;
+              totalRating = totalRating+ item.rating ;
+            }
+            if(count>0){
+              avgRating = totalRating/count;
+            }
             return InkWell(
+
               onTap: (){
                 Navigator.of(context).pushNamed('/product-details', arguments: product);
               },
@@ -91,7 +102,7 @@ class _ProductsByCategoryState extends State<ProductsByCategory> {
                                   spacing: 2,
                                   children: [
                                     Icon(Icons.star, color: Colors.amber,),
-                                    Text('3.5')
+                                    Text(avgRating.toString())
                                  ]
                                 ),
                               )
