@@ -1,5 +1,5 @@
 import 'package:amazon_clone/features/auth/services/auth_service.dart';
-import 'package:amazon_clone/features/auth/widgets/app_logo.dart';
+import 'package:amazon_clone/features/common/widgets/app_logo.dart';
 import 'package:amazon_clone/providers/auth_provider.dart';
 import 'package:amazon_clone/providers/user_provider.dart';
 import 'package:flutter/material.dart';

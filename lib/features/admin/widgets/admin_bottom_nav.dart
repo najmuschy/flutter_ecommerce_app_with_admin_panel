@@ -3,7 +3,7 @@ import 'package:amazon_clone/features/admin/screens/admin_analytics_screen.dart'
 import 'package:amazon_clone/features/admin/screens/admin_order_screen.dart';
 import 'package:amazon_clone/features/admin/screens/posted_products_screen.dart';
 import 'package:amazon_clone/features/auth/services/auth_service.dart';
-import 'package:amazon_clone/features/auth/widgets/app_logo.dart';
+import 'package:amazon_clone/features/common/widgets/app_logo.dart';
 import 'package:flutter/material.dart';
 
 class AdminBottomNav extends StatefulWidget {
@@ -82,7 +82,7 @@ AppBar buildAppBar(BuildContext context) {
 
     title: Container(
       padding: EdgeInsets.all(16),
-      child: AppLogo(),
+      child: AppLogo(fit: BoxFit.contain,height: 60,),
     ),
     actions: [
       Padding(

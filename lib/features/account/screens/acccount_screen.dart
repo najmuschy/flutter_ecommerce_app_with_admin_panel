@@ -1,7 +1,7 @@
 import 'package:amazon_clone/constants/global_variables.dart';
 import 'package:amazon_clone/features/account/widgets/orders.dart';
 import 'package:amazon_clone/features/auth/services/auth_service.dart';
-import 'package:amazon_clone/features/auth/widgets/app_logo.dart';
+import 'package:amazon_clone/features/common/widgets/app_logo.dart';
 import 'package:amazon_clone/features/order/services/order_repository.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -96,7 +96,7 @@ class _AccountScreenState extends State<AccountScreen> {
 
       title: Container(
         padding: EdgeInsets.all(16),
-        child: AppLogo(),
+        child: AppLogo(height: 60, fit: BoxFit.contain,),
       ),
       actions: [
         IconButton(onPressed: (){}, icon: const Icon(Icons.notifications_outlined, color: Colors.black,)),
